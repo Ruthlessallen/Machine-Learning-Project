@@ -1,0 +1,69 @@
+{
+    "general": {
+        "total_revenue": 8327618.448,
+        "total_cancellations": 133942.9,
+        "total_customers": 5669,
+        "total_products": 4167,
+        "total_transactions": 38933
+    },
+    "quality": {
+        "initial_rows": 1067371,
+        "nulls_removed": 243007,
+        "duplicates_removed": 26479,
+        "price_zero_removed": 70,
+        "manuals_removed": 1078,
+        "outliers_removed": 138017,
+        "final_data_size": 658720
+    },
+    "customer_profile": {
+        "gasto_medio": 1468.9748541188924,
+        "facturas_medias": 5.860998412418416,
+        "ticket_medio": 237.17861427150166,
+        "cesta_articulos_media": 139.6389273460543,
+        "cesta_productos_media": 19.127099259615964,
+        "productos_medios_cliente": 715.1388341866876,
+        "porcentaje_cancelaciones_cliente": 10.441321827790496
+    },
+    "models": {
+        "regresion_logistica": {
+            "accuracy": 0.7427821522309711,
+            "precision_0": 0.7564534231200898,
+            "recall_0": 0.7938751472320377,
+            "f1_0": 0.774712643678161,
+            "precision_1": 0.7235387045813586,
+            "recall_1": 0.6785185185185185,
+            "f1_1": 0.7003058103975535,
+            "roc_auc": 0.8239898791606683
+        },
+        "random_forest": {
+            "accuracy": 0.7460629921259843,
+            "precision_0": 0.7538461538461538,
+            "recall_0": 0.8080094228504122,
+            "f1_0": 0.7799886299033542,
+            "precision_1": 0.7345276872964169,
+            "recall_1": 0.6681481481481482,
+            "f1_1": 0.6997672614429791,
+            "roc_auc": 0.8284700955372334
+        },
+        "xgboost": {
+            "accuracy": 0.7296587926509186,
+            "precision_0": 0.7446808510638298,
+            "recall_0": 0.7832744405182568,
+            "f1_0": 0.7634902411021814,
+            "precision_1": 0.7083993660855784,
+            "recall_1": 0.6622222222222223,
+            "f1_1": 0.6845329249617151,
+            "roc_auc": 0.8094455350521309
+        },
+        "catboost": {
+            "accuracy": 0.7664041994750657,
+            "precision_0": 0.7717750826901875,
+            "recall_0": 0.8244994110718492,
+            "f1_0": 0.7972665148063781,
+            "precision_1": 0.7585089141004863,
+            "recall_1": 0.6933333333333334,
+            "f1_1": 0.7244582043343654,
+            "roc_auc": 0.8438127644723641
+        }
+    }
+}

@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación del proyecto: Predicción de recompra en retail online</title>
+    <!-- fuentes profesionales de google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- estilos css incrustados para compatibilidad directa y diseño prémium -->
+    <style>
+        :root {
+            /* variables del tema claro único */
+            --bg-color: #f5f6fa;
+            --bg-gradient: linear-gradient(135deg, #f5f6fa 0%, #e2e5ec 100%);
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --card-border: rgba(0, 0, 0, 0.08);
+            --text-color: #2f3542;
+            --text-muted: #747d8c;
+            --primary: #6c5ce7;
+            --primary-gradient: linear-gradient(135deg, #6c5ce7 0%, #4834d4 100%);
+            --secondary: #00a8ff;
+            --success: #2ecc71;
+            --danger: #ff6b6b;
+            --warning: #f1c40f;
+            --sidebar-width: 280px;
+            --transition-speed: 0.3s;
+            --box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            transition: background var(--transition-speed), color var(--transition-speed);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* barra lateral de navegación */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            /* text-transform removido para respetar capitalización */
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            transition: all var(--transition-speed) ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            /* text-transform removido para respetar capitalización */
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--text-color);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            border-left: 4px solid var(--primary);
+        }
+
+        /* área de contenido principal */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 3rem;
+            max-width: 1400px;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        /* barra superior */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            /* text-transform removido para respetar capitalización */
+        }
+
+
+
+        /* contenedores de diapositivas */
+        .slide-container {
+            display: none;
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .slide-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* grid y tarjetas (glassmorphism) */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            transition: transform var(--transition-speed) ease, border-color var(--transition-speed);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .kpi-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1.5rem 1.8rem;
+        }
+
+        .kpi-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            /* text-transform removido para respetar capitalización */
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-color);
+        }
+
+        .kpi-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* layouts de columnas */
+        .two-column-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .three-column-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 1200px) {
+            .three-column-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .two-column-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .visual-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            padding: 1rem;
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+        }
+
+        .visual-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            transition: transform var(--transition-speed);
+        }
+
+        .visual-container img:hover {
+            transform: scale(1.02);
+        }
+
+        .text-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.2rem;
+        }
+
+        .section-header {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--text-color) 0%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            /* text-transform removido para respetar capitalización */
+        }
+
+        .paragraph {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        /* tablas de datos */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            margin-top: 1rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .data-table th {
+            background: rgba(0, 0, 0, 0.15);
+            font-weight: 600;
+            color: var(--text-color);
+            /* text-transform removido para respetar capitalización */
+        }
+
+        .data-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            /* text-transform removido para respetar capitalización */
+        }
+
+        .badge-primary {
+            background: rgba(138, 79, 255, 0.15);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .badge-success {
+            background: rgba(46, 204, 113, 0.15);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(241, 196, 15, 0.15);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+
+        .badge-danger {
+            background: rgba(255, 107, 107, 0.15);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        /* pestañas interactivas para eda y modelos */
+        .tabs-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            position: relative;
+            transition: color var(--transition-speed);
+            /* text-transform removido para respetar capitalización */
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            color: var(--text-color);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -0.6rem;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        /* conclusión bullets */
+        .bullet-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .bullet-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .bullet-icon {
+            background: var(--primary-gradient);
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .bullet-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        .bullet-title {
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.2rem;
+            /* text-transform removido para respetar capitalización */
+        }
+
+        /* tarjeta destacada */
+        .highlighted-card {
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.1) 0%, rgba(0, 168, 255, 0.05) 100%);
+            border: 2px solid var(--primary);
+        }
+
+        .highlighted-value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            color: var(--secondary);
+            margin: 1rem 0;
+        }
+
+        /* modal de imagen (lightbox) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 11, 16, 0.95);
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            transform: scale(0.95);
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f2f6;
+            font-size: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color var(--transition-speed);
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        .sub-tab-pane {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .sub-tab-pane.active {
+            display: block;
+        }
+
+        .sub-tab-pane {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .sub-tab-pane.active {
+            display: block;
+        }
+
+        .explain-tab-pane {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .explain-tab-pane.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- barra lateral de navegación interactiva -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <span class="logo-text">Retail analytics</span>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li class="nav-item active" onclick="switchSlide(0)">
+                    <span>Resumen general</span>
+                </li>
+                <li class="nav-item" onclick="switchSlide(1)">
+                    <span>Calidad de datos</span>
+                </li>
+                <li class="nav-item" onclick="switchSlide(2)">
+                    <span>Perfil del cliente</span>
+                </li>
+                <li class="nav-item" onclick="switchSlide(3)">
+                    <span>Modelos predictivos</span>
+                </li>
+                <li class="nav-item" onclick="switchSlide(4)">
+                    <span>Explicabilidad</span>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- contenido principal -->
+    <main class="main-content">
+        <header class="top-bar">
+            <h1 class="project-title" id="page-title">Resumen general</h1>
+        </header>
+
+        <!-- diapositiva 1: resumen general -->
+        <section class="slide-container active" id="slide-0">
+            <div class="kpi-grid">
+                <div class="card kpi-card">
+                    <span class="kpi-title">Facturación total</span>
+                    <span class="kpi-value">€8.33M</span>
+                    <span class="kpi-sub">Excluyendo devoluciones</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-title">Devoluciones</span>
+                    <span class="kpi-value">€133.94K</span>
+                    <span class="kpi-sub">1.58% de la facturación</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-title">Clientes únicos</span>
+                    <span class="kpi-value">5,669</span>
+                    <span class="kpi-sub">Con identificador válido</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-title">Transacciones</span>
+                    <span class="kpi-value">38,933</span>
+                    <span class="kpi-sub">Facturas distintas</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-title">Total de productos</span>
+                    <span class="kpi-value">4,167</span>
+                    <span class="kpi-sub">Códigos de producto</span>
+                </div>
+            </div>
+
+            <div class="three-column-layout">
+                <div class="card visual-container">
+                    <h3
+                        style="margin-bottom: 0.8rem; font-size: 1rem; text-align: left; width: 100%; /* text-transform removido para respetar capitalización */">
+                        Evolución mensual de ventas</h3>
+                    <img src="presentation_assets/sales_monthly.png"
+                        alt="Evolución mensual de ventas en euros y unidades">
+                </div>
+                <div class="card visual-container">
+                    <h3
+                        style="margin-bottom: 0.8rem; font-size: 1rem; text-align: left; width: 100%; /* text-transform removido para respetar capitalización */">
+                        Análisis de devoluciones</h3>
+                    <img src="presentation_assets/returns_pie_charts.png"
+                        alt="Gráficos circulares de devoluciones en euros y unidades">
+                </div>
+                <div class="card visual-container">
+                    <h3
+                        style="margin-bottom: 0.8rem; font-size: 1rem; text-align: left; width: 100%; /* text-transform removido para respetar capitalización */">
+                        Facturación por país</h3>
+                    <img src="presentation_assets/sales_by_country.png" alt="Facturación por país en euros (top 20)">
+                </div>
+            </div>
+
+            <div class="two-column-layout" style="margin-top: 1.5rem;">
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Objetivo del proyecto</h3>
+                    <p class="paragraph" style="margin-bottom: 1rem;">
+                        El objetivo principal de este trabajo es <strong>buscar el mejor modelo de aprendizaje automático (ML) para poder retener clientes</strong>. A través de la identificación temprana de aquellos compradores en riesgo de fuga (que no volverán a realizar transacciones tras una fecha de corte determinada), la empresa puede activar estrategias comerciales personalizadas e incentivos de recompra de forma proactiva para optimizar el valor del cliente.
+                    </p>
+                    <p class="paragraph">
+                        Para lograrlo, se consolida el comportamiento transaccional histórico (recencia, frecuencia, valor monetario) combinándolo con variables adicionales como la tasa de cancelaciones del cliente, el país de origen y la propensión de retorno calculada a partir de los productos específicos que adquiere cada cliente.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Asunciones y limpieza de datos</h3>
+                    <ul class="bullet-list" style="gap: 0.5rem;">
+                        <li class="bullet-item">
+                            <div class="bullet-icon">1</div>
+                            <div>
+                                <div class="bullet-title">Valores nulos</div>
+                                <span class="bullet-text">Se eliminaron los registros con identificador de cliente (Customer ID) o descripción de producto nulos.</span>
+                            </div>
+                        </li>
+                        <li class="bullet-item">
+                            <div class="bullet-icon">2</div>
+                            <div>
+                                <div class="bullet-title">Duplicados y anomalías</div>
+                                <span class="bullet-text">Se limpiaron transacciones repetidas y se eliminaron artículos con precios iguales a cero.</span>
+                            </div>
+                        </li>
+                        <li class="bullet-item">
+                            <div class="bullet-icon">3</div>
+                            <div>
+                                <div class="bullet-title">Registros manuales</div>
+                                <span class="bullet-text">Se excluyeron los ajustes manuales de contabilidad identificados con código 'M' o descripción 'Manual'.</span>
+                            </div>
+                        </li>
+                        <li class="bullet-item">
+                            <div class="bullet-icon">4</div>
+                            <div>
+                                <div class="bullet-title">Filtrado de outliers</div>
+                                <span class="bullet-text">Se acotó la cantidad de artículos y el precio unitario al percentil 90% para modelar al cliente promedio.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- diapositiva 2: calidad de datos -->
+        <section class="slide-container" id="slide-1">
+            <div class="kpi-grid">
+                <div class="card kpi-card">
+                    <span class="kpi-title">Nulos eliminados</span>
+                    <span class="kpi-value" style="color: var(--danger);">243,007</span>
+                    <span class="kpi-sub">ID de cliente nulos</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-title">Registros duplicados</span>
+                    <span class="kpi-value" style="color: var(--warning);">26,479</span>
+                    <span class="kpi-sub">Filas repetidas limpiadas</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-title">Productos a coste 0</span>
+                    <span class="kpi-value" style="color: var(--warning);">70</span>
+                    <span class="kpi-sub">Transacciones sin coste</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-title">Ajustes manuales</span>
+                    <span class="kpi-value" style="color: var(--primary);">1,078</span>
+                    <span class="kpi-sub">Código 'M' o manuales</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-title">Valores extremos</span>
+                    <span class="kpi-value" style="color: var(--primary);">138,017</span>
+                    <span class="kpi-sub">Recortes al percentil 90%</span>
+                </div>
+            </div>
+
+            <div class="two-column-layout">
+                <div class="visual-container">
+                    <img src="presentation_assets/outliers_before_after.png" alt="Distribución con y sin outliers">
+                </div>
+                <div class="text-container">
+                    <div class="card highlighted-card">
+                        <h3 class="kpi-title" style="color: var(--text-color);">Total de datos que vamos a usar</h3>
+                        <div class="highlighted-value">658,720</div>
+                        <span class="kpi-sub"
+                            style="font-size: 0.95rem; line-height: 1.5; color: var(--text-color);">Registros de
+                            transacciones limpios, validados y libres de atípicos que se utilizarán para la construcción
+                            del perfil del cliente y el entrenamiento de los modelos predictivos.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- diapositiva 3: perfil del cliente -->
+        <section class="slide-container" id="slide-2">
+            <div class="kpi-grid">
+                <div class="card kpi-card">
+                    <span class="kpi-title">Productos medios comprados</span>
+                    <span class="kpi-value">715.14</span>
+                    <span class="kpi-sub">Suma de cantidades por cliente</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-title">Porcentaje medio de cancelaciones</span>
+                    <span class="kpi-value">10.44%</span>
+                    <span class="kpi-sub">Facturas devueltas / total facturas</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-title">Ticket medio por compra</span>
+                    <span class="kpi-value">€237.18</span>
+                    <span class="kpi-sub">Gasto promedio por factura</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-title">Recencia media</span>
+                    <span class="kpi-value">203.76 días</span>
+                    <span class="kpi-sub">Tiempo medio de inactividad</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-title">Frecuencia media</span>
+                    <span class="kpi-value">5.86 compras</span>
+                    <span class="kpi-sub">Facturas medias por cliente</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-title">Gasto medio acumulado</span>
+                    <span class="kpi-value">€1,468.97</span>
+                    <span class="kpi-sub">Gasto promedio por cliente</span>
+                </div>
+            </div>
+
+            <div class="two-column-layout">
+                <div class="visual-container">
+                    <img src="presentation_assets/customer_scatter.png"
+                        alt="Dispersión de clientes: gasto total frente a productos comprados">
+                </div>
+                <div class="text-container">
+                    <div class="card">
+                        <h3 style="margin-bottom: 0.8rem; /* text-transform removido para respetar capitalización */">
+                            Comportamiento de compra agrupado</h3>
+                        <p class="paragraph" style="margin-bottom: 1rem;">
+                            El gráfico de dispersión de clientes representa la relación entre el total de productos
+                            comprados (unidades en el eje X) y el gasto monetario acumulado (euros en el eje Y)
+                            utilizando una escala logarítmica en ambos ejes para mitigar el sesgo de los valores
+                            extremos.
+                        </p>
+                        <p class="paragraph">
+                            Los puntos están coloreados según la variable objetivo: en azul los clientes que no
+                            volvieron a comprar tras la fecha de corte, y en rojo aquellos que sí realizaron una
+                            recompra. Se aprecia visualmente que los clientes con mayor volumen y gasto acumulado
+                            (concentrados en la esquina superior derecha del gráfico) muestran una tasa de recompra
+                            sustancialmente más alta, lo que justifica la capacidad predictiva de las variables de
+                            segmentación.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- diapositiva 4: modelos predictivos -->
+        <section class="slide-container" id="slide-3">
+            <!-- Ficha técnica de la partición de datos -->
+            <div class="kpi-grid"
+                style="margin-bottom: 2rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+                <div class="card kpi-card" style="padding: 1rem 1.25rem;">
+                    <span class="kpi-title" style="font-size: 0.75rem;">Fecha de corte</span>
+                    <span class="kpi-value" style="font-size: 1.4rem; color: var(--secondary);">01/Sep/2011</span>
+                    <span class="kpi-sub" style="font-size: 0.7rem;">Separación de target</span>
+                </div>
+                <div class="card kpi-card" style="padding: 1rem 1.25rem;">
+                    <span class="kpi-title" style="font-size: 0.75rem;">Clientes totales</span>
+                    <span class="kpi-value" style="font-size: 1.4rem;">5,669</span>
+                    <span class="kpi-sub" style="font-size: 0.7rem;">En base de datos limpia</span>
+                </div>
+                <div class="card kpi-card" style="padding: 1rem 1.25rem;">
+                    <span class="kpi-title" style="font-size: 0.75rem;">Clientes analizados</span>
+                    <span class="kpi-value" style="font-size: 1.4rem;">5,078</span>
+                    <span class="kpi-sub" style="font-size: 0.7rem;">Activos antes del corte</span>
+                </div>
+                <div class="card kpi-card" style="padding: 1rem 1.25rem;">
+                    <span class="kpi-title" style="font-size: 0.75rem;">Datos de entrenamiento</span>
+                    <span class="kpi-value" style="font-size: 1.4rem;">3,554</span>
+                    <span class="kpi-sub" style="font-size: 0.7rem;">Train set (70%)</span>
+                </div>
+                <div class="card kpi-card" style="padding: 1rem 1.25rem;">
+                    <span class="kpi-title" style="font-size: 0.75rem;">Datos de validación</span>
+                    <span class="kpi-value" style="font-size: 1.4rem;">1,524</span>
+                    <span class="kpi-sub" style="font-size: 0.7rem;">Test set (30%)</span>
+                </div>
+            </div>
+
+            <div class="tabs-container model-tabs-container">
+                <button class="tab-btn active" onclick="switchModelTab(0)">Comparación de modelos</button>
+                <button class="tab-btn" onclick="switchModelTab(1)">Optimización de hiperparámetros</button>
+            </div>
+
+            <!-- pestaña 1: comparación de modelos -->
+            <div class="model-tab-pane" id="model-tab-0">
+                <div class="two-column-layout">
+                    <div class="visual-container">
+                        <img src="presentation_assets/model_comparison.png" alt="Comparación de rendimiento de modelos">
+                    </div>
+                    <div class="text-container">
+                        <h2 class="section-header">Evaluación de los clasificadores</h2>
+                        <p class="paragraph">
+                            Se entrenaron 4 clasificadores diferentes para estimar la recompra de los clientes:
+                            <strong>Regresión logística, Random Forest, XGBoost y CatBoost</strong>. Los modelos fueron
+                            evaluados sobre el 30% restante del conjunto de datos limpios.
+                        </p>
+                        <p class="paragraph">
+                            El gráfico de rendimiento muestra que la <strong>Regresión logística</strong> obtuvo la puntuación ROC-AUC
+                            más alta (0.7600), seguida muy de cerca por <strong>CatBoost</strong> (0.7589) y <strong>Random Forest</strong> (0.7456).
+                            Esto demuestra que tanto los modelos lineales regularizados como los ensembles de árboles
+                            logran resultados sólidos y muy realistas en la predicción de recompra tras la corrección de la fuga de datos.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 1rem;">
+                    <h3 style="margin-bottom: 1rem;">Tabla de métricas detalladas por modelo (clase 1 - clientes con
+                        recompra)</h3>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Clasificación</th>
+                                    <th>Modelo</th>
+                                    <th>Exactitud (accuracy)</th>
+                                    <th>Precisión (clase 1)</th>
+                                    <th>Sensibilidad (recall 1)</th>
+                                    <th>F1-score (clase 1)</th>
+                                    <th>ROC-AUC score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                   <tr>
+                                       <td><span class="badge badge-success">Top 1</span></td>
+                                       <td><strong>Regresión logística</strong></td>
+                                       <td>69.36%</td>
+                                       <td>67.00%</td>
+                                       <td>61.00%</td>
+                                       <td>64.00%</td>
+                                       <td><span class="badge badge-success">0.7600</span></td>
+                                   </tr>
+                                   <tr>
+                                       <td><span class="badge badge-primary">Top 2</span></td>
+                                       <td><strong>CatBoost</strong></td>
+                                       <td>68.31%</td>
+                                       <td>66.00%</td>
+                                       <td>60.00%</td>
+                                       <td>63.00%</td>
+                                       <td><span class="badge badge-primary">0.7589</span></td>
+                                   </tr>
+                                   <tr>
+                                       <td><span class="badge badge-warning">Top 3</span></td>
+                                       <td><strong>Random Forest</strong></td>
+                                       <td>66.86%</td>
+                                       <td>64.00%</td>
+                                       <td>58.00%</td>
+                                       <td>61.00%</td>
+                                       <td><span class="badge badge-warning">0.7456</span></td>
+                                   </tr>
+                                   <tr>
+                                       <td><span class="badge badge-danger">Top 4</span></td>
+                                       <td><strong>XGBoost</strong></td>
+                                       <td>67.59%</td>
+                                       <td>64.00%</td>
+                                       <td>62.00%</td>
+                                       <td>63.00%</td>
+                                       <td><span class="badge badge-danger">0.7314</span></td>
+                                   </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">Tabla de rendimiento para la clase 0 (clientes sin recompra)</h3>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Clasificación</th>
+                                    <th>Modelo</th>
+                                    <th>Exactitud (accuracy)</th>
+                                    <th>Precisión (clase 0)</th>
+                                    <th>Sensibilidad (recall 0)</th>
+                                    <th>F1-score (clase 0)</th>
+                                    <th>ROC-AUC score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge badge-success">Top 1</span></td>
+                                    <td><strong>Regresión logística</strong></td>
+                                    <td>69.36%</td>
+                                    <td>71.00%</td>
+                                    <td>76.00%</td>
+                                    <td>73.00%</td>
+                                    <td><span class="badge badge-success">0.7600</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-primary">Top 2</span></td>
+                                    <td><strong>CatBoost</strong></td>
+                                    <td>68.31%</td>
+                                    <td>70.00%</td>
+                                    <td>75.00%</td>
+                                    <td>73.00%</td>
+                                    <td><span class="badge badge-primary">0.7589</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-warning">Top 3</span></td>
+                                    <td><strong>Random Forest</strong></td>
+                                    <td>66.86%</td>
+                                    <td>69.00%</td>
+                                    <td>74.00%</td>
+                                    <td>72.00%</td>
+                                    <td><span class="badge badge-warning">0.7456</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-danger">Top 4</span></td>
+                                    <td><strong>XGBoost</strong></td>
+                                    <td>67.59%</td>
+                                    <td>70.00%</td>
+                                    <td>72.00%</td>
+                                    <td>71.00%</td>
+                                    <td><span class="badge badge-danger">0.7314</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Subventanas interactivas de detalles por modelo -->
+                <div class="card" style="margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1.25rem;">Análisis detallado por modelo</h3>
+                    <div class="tabs-container sub-tabs-container"
+                        style="border-bottom: 1px solid var(--card-border); margin-bottom: 1.5rem;">
+                        <button class="tab-btn active" onclick="switchSubTab(0)">CatBoost</button>
+                        <button class="tab-btn" onclick="switchSubTab(1)">Random Forest</button>
+                        <button class="tab-btn" onclick="switchSubTab(2)">Regresión logística</button>
+                        <button class="tab-btn" onclick="switchSubTab(3)">XGBoost</button>
+                    </div>
+
+                    <!-- Subventana 1: CatBoost -->
+                    <div class="sub-tab-pane active" id="sub-tab-0">
+                        <div class="two-column-layout" style="margin-bottom: 0;">
+                            <div class="text-container">
+                                <h4 style="color: var(--success); margin-bottom: 0.5rem;">Top 2: CatBoost</h4>
+                                <p class="paragraph" style="margin-bottom: 1rem;">
+                                    El clasificador CatBoost es un ensamble potente basado en boosting. Tras resolver la fuga de datos, obtiene un comportamiento altamente equilibrado y una excelente capacidad de generalización. Su curva ROC muestra una tasa ROC-AUC de 0.7589.
+                                </p>
+                                <ul class="bullet-list" style="gap: 0.5rem;">
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--success);">✓</span> <span
+                                            class="bullet-text"><strong>ROC-AUC</strong>: 0.7589 (afinado)</span></li>
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--success);">✓</span> <span
+                                            class="bullet-text"><strong>Hiperparámetros</strong>: `random_state`: 42,
+                                            `verbose`: 0, `depth`: 5, `iterations`: 85, `learning_rate`: 0.0776</span></li>
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--success);">✓</span> <span
+                                            class="bullet-text"><strong>Clase 0 (no recompra)</strong>: F1-Score del
+                                            73.00% y Recall del 75.00%</span></li>
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--success);">✓</span> <span
+                                            class="bullet-text"><strong>Clase 1 (recompra)</strong>: F1-Score del 63.00%
+                                            y Recall del 60.00%</span></li>
+                                </ul>
+                            </div>
+                            <div class="visual-container" style="border-color: rgba(46, 204, 113, 0.2);">
+                                <img src="presentation_assets/catboost_roc.png"
+                                    alt="Curva ROC - CatBoost" style="max-height: 220px; width: auto;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subventana 2: Random Forest -->
+                    <div class="sub-tab-pane" id="sub-tab-1" style="display: none;">
+                        <div class="two-column-layout" style="margin-bottom: 0;">
+                            <div class="text-container">
+                                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Top 3: Random Forest</h4>
+                                <p class="paragraph" style="margin-bottom: 1rem;">
+                                    Modelo basado en un ensamble de árboles de decisión independientes entrenados en
+                                    paralelo. Su promedio de predicciones reduce la varianza y proporciona una excelente
+                                    robustez frente a valores atípicos. Su curva ROC muestra un ROC-AUC real de 0.7456.
+                                </p>
+                                <ul class="bullet-list" style="gap: 0.5rem;">
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--primary);">✓</span> <span
+                                            class="bullet-text"><strong>ROC-AUC</strong>: 0.7456</span></li>
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--primary);">✓</span> <span
+                                            class="bullet-text"><strong>Hiperparámetros</strong>: `random_state`: 42,
+                                            `n_estimators`: 100, `n_jobs`: -1</span></li>
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--primary);">✓</span> <span
+                                            class="bullet-text"><strong>Clase 0 (no recompra)</strong>: F1-Score del
+                                            72.00% y Recall del 74.00%</span></li>
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--primary);">✓</span> <span
+                                            class="bullet-text"><strong>Clase 1 (recompra)</strong>: F1-Score del 61.00%
+                                            y Recall del 58.00%</span></li>
+                                </ul>
+                            </div>
+                            <div class="visual-container" style="border-color: rgba(138, 79, 255, 0.2);">
+                                <img src="presentation_assets/rf_roc.png"
+                                    alt="Curva ROC - Random Forest"
+                                    style="max-height: 220px; width: auto;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subventana 3: Regresión logística -->
+                    <div class="sub-tab-pane" id="sub-tab-2" style="display: none;">
+                        <div class="two-column-layout" style="margin-bottom: 0;">
+                            <div class="text-container">
+                                <h4 style="color: var(--warning); margin-bottom: 0.5rem;">Top 1: Regresión logística
+                                </h4>
+                                <p class="paragraph" style="margin-bottom: 1rem;">
+                                    Un modelo lineal simple pero sumamente robusto. Tras corregir la fuga de datos, se posiciona como el mejor clasificador, lo que resalta la fuerza y linealidad de las relaciones de recencia, frecuencia y propensión por producto. Su curva ROC (ROC-AUC de 0.7600) muestra una excelente capacidad de discriminación.
+                                </p>
+                                <ul class="bullet-list" style="gap: 0.5rem;">
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--warning);">✓</span> <span
+                                            class="bullet-text"><strong>ROC-AUC</strong>: 0.7600</span></li>
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--warning);">✓</span> <span
+                                            class="bullet-text"><strong>Hiperparámetros</strong>: `random_state`: 42,
+                                            `max_iter`: 1000</span></li>
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--warning);">✓</span> <span
+                                            class="bullet-text"><strong>Clase 0 (no recompra)</strong>: F1-Score del
+                                            73.00% y Recall del 76.00%</span></li>
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--warning);">✓</span> <span
+                                            class="bullet-text"><strong>Clase 1 (recompra)</strong>: F1-Score del 64.00%
+                                            y Recall del 61.00%</span></li>
+                                </ul>
+                            </div>
+                            <div class="visual-container" style="border-color: rgba(241, 196, 15, 0.2);">
+                                <img src="presentation_assets/lr_roc.png"
+                                    alt="Curva ROC - Regresión logística" style="max-height: 220px; width: auto;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subventana 4: XGBoost -->
+                    <div class="sub-tab-pane" id="sub-tab-3" style="display: none;">
+                        <div class="two-column-layout" style="margin-bottom: 0;">
+                            <div class="text-container">
+                                <h4 style="color: var(--danger); margin-bottom: 0.5rem;">Top 4: XGBoost</h4>
+                                <p class="paragraph" style="margin-bottom: 1rem;">
+                                    Clasificador basado en Boosting de gradiente extremo. En su configuración base con regularización por defecto obtiene resultados robustos en el conjunto de test independiente, con un ROC-AUC real de 0.7314.
+                                </p>
+                                <ul class="bullet-list" style="gap: 0.5rem;">
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--danger);">✓</span> <span
+                                            class="bullet-text"><strong>ROC-AUC</strong>: 0.7314</span></li>
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--danger);">✓</span> <span
+                                            class="bullet-text"><strong>Hiperparámetros base</strong>: `random_state`:
+                                            42, `eval_metric`: 'logloss'</span></li>
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--danger);">✓</span> <span
+                                            class="bullet-text"><strong>Clase 0 (no recompra)</strong>: F1-Score del
+                                            71.00% y Recall del 72.00%</span></li>
+                                    <li class="bullet-item"><span class="bullet-icon"
+                                            style="background: var(--danger);">✓</span> <span
+                                            class="bullet-text"><strong>Clase 1 (recompra)</strong>: F1-Score del 63.00%
+                                            y Recall del 62.00%</span></li>
+                                </ul>
+                            </div>
+                            <div class="visual-container" style="border-color: rgba(231, 76, 60, 0.2);">
+                                <img src="presentation_assets/xgboost_roc.png"
+                                    alt="Curva ROC - XGBoost" style="max-height: 220px; width: auto;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- pestaña 2: optimización de hiperparámetros -->
+            <div class="model-tab-pane" id="model-tab-1" style="display: none;">
+                <div class="two-column-layout">
+                    <div class="card">
+                        <h3 style="margin-bottom: 1.25rem;">Metodologías de optimización</h3>
+                        <p class="paragraph" style="margin-bottom: 1rem;">
+                            Se aplicaron tres metodologías diferentes para buscar y optimizar los hiperparámetros del
+                            clasificador CatBoost, buscando maximizar el ROC-AUC score:
+                        </p>
+                        <ul class="bullet-list">
+                            <li class="bullet-item">
+                                <div class="bullet-icon">G</div>
+                                <div>
+                                    <div class="bullet-title">GridSearchCV</div>
+                                    <span class="bullet-text">Búsqueda exhaustiva y sistemática sobre una rejilla rígida
+                                        de parámetros para CatBoost.</span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon">R</div>
+                                <div>
+                                    <div class="bullet-title">RandomizedSearchCV</div>
+                                    <span class="bullet-text">Búsqueda aleatoria sobre distribuciones de parámetros de
+                                        CatBoost para reducir coste computacional.</span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon">O</div>
+                                <div>
+                                    <div class="bullet-title">Optuna</div>
+                                    <span class="bullet-text">Optimización bayesiana inteligente aplicada a CatBoost que
+                                        aprende de intentos anteriores.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card highlighted-card">
+                        <h3 style="margin-bottom: 1.25rem; color: var(--text-color);">Resultados de la optimización</h3>
+                        <ul class="bullet-list" style="color: var(--text-color);">
+                            <li class="bullet-item">
+                                <div class="bullet-icon" style="background: var(--text-color); color: var(--primary);">1
+                                </div>
+                                <div>
+                                    <div class="bullet-title" style="color: var(--text-color);">GridSearchCV</div>
+                                    <span class="bullet-text" style="color: var(--text-color);">Parámetros: `depth`: 6,
+                                        `iterations`: 100, `learning_rate`: 0.05<br><strong>ROC-AUC obtenido:
+                                            0.8498</strong></span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon" style="background: var(--text-color); color: var(--primary);">2
+                                </div>
+                                <div>
+                                    <div class="bullet-title" style="color: var(--text-color);">RandomizedSearchCV</div>
+                                    <span class="bullet-text" style="color: var(--text-color);">Parámetros: `depth`: 6,
+                                        `iterations`: 100, `learning_rate`: 0.10<br><strong>ROC-AUC obtenido:
+                                            0.8496</strong></span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon" style="background: var(--text-color); color: var(--primary);">3
+                                </div>
+                                <div>
+                                    <div class="bullet-title" style="color: var(--text-color);">Optuna</div>
+                                    <span class="bullet-text" style="color: var(--text-color);">Parámetros: `depth`: 5,
+                                        `iterations`: 84, `learning_rate`: 0.0676<br><strong>ROC-AUC obtenido:
+                                            0.8501</strong></span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card highlighted-card" style="margin-top: 2rem;">
+                    <h3 style="margin-bottom: 0.75rem; color: var(--text-color);">Metodología de optimización ganadora
+                    </h3>
+                    <p class="paragraph" style="color: var(--text-color); margin-bottom: 0.75rem;">
+                        La optimización bayesiana mediante <strong>Optuna</strong> obtuvo el mejor rendimiento con un
+                        valor ROC-AUC en validación cruzada de <strong>0.8501</strong>. Optuna supera a GridSearchCV y
+                        RandomizedSearchCV gracias a su capacidad de aprender de intentos previos, lo que le permite
+                        concentrar la exploración en las regiones del espacio de hiperparámetros más prometedoras de
+                        forma eficiente.
+                    </p>
+                    <p class="paragraph" style="color: var(--text-color);">
+                        Los hiperparámetros óptimos seleccionados para el modelo final son: <code>depth</code> = 5, <code>iterations</code> =
+                        85 y <code>learning_rate</code> = 0.0776 (muy cercanos a los sugeridos en la optimización y consistentes con las pruebas). Al reentrenar el modelo final CatBoost con estos
+                        parámetros sobre la base sin fuga de datos, se logró un ROC-AUC en el conjunto de test independiente
+                        de <strong>0.7589</strong>, garantizando una excelente generalización y precisión real para
+                        predecir la recompra.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- diapositiva 5: explicabilidad y conclusiones -->
+        <section class="slide-container" id="slide-4">
+            <div class="tabs-container explain-tabs-container"
+                style="margin-bottom: 2rem; border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem;">
+                <button class="tab-btn active" onclick="switchExplainTab(0)">Importancia de variables
+                    (CatBoost)</button>
+                <button class="tab-btn" onclick="switchExplainTab(1)">Matriz de correlación</button>
+                <button class="tab-btn" onclick="switchExplainTab(2)">Retención por producto</button>
+                <button class="tab-btn" onclick="switchExplainTab(3)">Estrategias de retención (clase 0)</button>
+            </div>
+
+            <!-- pestaña 1: importancia de variables -->
+            <div class="explain-tab-pane active" id="explain-tab-0">
+                <div class="two-column-layout" style="margin-bottom: 0;">
+                    <div class="visual-container">
+                        <img src="presentation_assets/catboost_importance.png" alt="Importancia de variables CatBoost">
+                    </div>
+                    <div class="text-container">
+                        <h2 class="section-header">Explicabilidad del modelo CatBoost</h2>
+                        <p class="paragraph">
+                            Al expandir nuestro mejor clasificador (CatBoost) con nuevas características de negocio, el
+                            análisis de explicabilidad de variables revela el peso determinante de la propensión del
+                            producto y las cancelaciones:
+                        </p>
+                        <ul class="bullet-list">
+                            <li class="bullet-item">
+                                <div class="bullet-icon">1</div>
+                                <div>
+                                    <div class="bullet-title">Propensión de retorno por producto (38.50%)</div>
+                                    <span class="bullet-text">Es la variable más decisiva del modelo. Incluso tras corregir la fuga de datos, la tipología del catálogo comprado por el cliente representa el indicador más fuerte de su inercia de recompra.</span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon">2</div>
+                                <div>
+                                    <div class="bullet-title">Recencia de compra (15.23%)</div>
+                                    <span class="bullet-text">Los días transcurridos desde el último pedido representan un factor individual muy relevante. A mayor inactividad, disminuye exponencialmente el retorno del cliente.</span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon">3</div>
+                                <div>
+                                    <div class="bullet-title">Frecuencia y volumen (36.97% en conjunto)</div>
+                                    <span class="bullet-text">La frecuencia de compras (14.78%), el total de artículos adquiridos (11.22%) y el dinero facturado (10.97%) demuestran que los clientes recurrentes e intensivos tienen una inercia de recompra muy sólida.</span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon">4</div>
+                                <div>
+                                    <div class="bullet-title">Tasa de cancelación del cliente (2.62%)</div>
+                                    <span class="bullet-text">Las cancelaciones se asocian de forma positiva con la recompra, confirmando que las devoluciones reflejan un cliente dinámico con alta interacción comercial.</span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon">5</div>
+                                <div>
+                                    <div class="bullet-title">País y ticket medio (6.68% en conjunto)</div>
+                                    <span class="bullet-text">El indicador geográfico (Reino Unido vs. internacional con 3.26%) y el ticket medio de gasto por factura (3.42%) complementan de forma secundaria el ajuste del modelo.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- pestaña 2: matriz de correlación -->
+            <div class="explain-tab-pane" id="explain-tab-1" style="display: none;">
+                <div class="two-column-layout" style="margin-bottom: 0;">
+                    <div class="visual-container">
+                        <img src="presentation_assets/correlation_matrix.png" alt="Matriz de correlación de Pearson">
+                    </div>
+                    <div class="text-container">
+                        <h2 class="section-header">Matriz de correlación de Pearson</h2>
+                        <p class="paragraph">
+                            El análisis de correlación lineal mide la fuerza y dirección de las relaciones entre las variables predictoras del perfil del cliente y el objetivo (recompra):
+                        </p>
+                        <ul class="bullet-list">
+                            <li class="bullet-item">
+                                <div class="bullet-icon">✓</div>
+                                <div>
+                                    <div class="bullet-title">Propensión por producto y target</div>
+                                    <span class="bullet-text">Muestra la correlación más fuerte y directa con el target. Ciertas tipologías de artículos del catálogo son firmes inductores de lealtad comercial.</span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon">✓</div>
+                                <div>
+                                    <div class="bullet-title">Fuerte correlación negativa en recencia</div>
+                                    <span class="bullet-text">Refleja la inercia temporal: a mayor inactividad (más días transcurridos), disminuye drásticamente la probabilidad lineal de que el cliente vuelva a comprar.</span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon">✓</div>
+                                <div>
+                                    <div class="bullet-title">Frecuencia y volumen de compra</div>
+                                    <span class="bullet-text">La frecuencia, cantidad total y valor monetario correlacionan de forma fuertemente positiva, indicando que el tamaño histórico de la cesta es síntoma de recurrencia.</span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon">✓</div>
+                                <div>
+                                    <div class="bullet-title">Tasa de cancelación como variable positiva</div>
+                                    <span class="bullet-text">Confirma que los clientes con más devoluciones son también los más dinámicos, correlacionando de forma positiva con la probabilidad de volver a comprar.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- pestaña 3: retención por producto -->
+            <div class="explain-tab-pane" id="explain-tab-2" style="display: none;">
+                <div class="two-column-layout" style="margin-bottom: 0;">
+                    <div class="card">
+                        <h3 style="margin-bottom: 1.25rem; color: var(--text-color);">Productos de alta retención (Fidelizadores estrella)</h3>
+                        <p class="paragraph" style="margin-bottom: 1rem;">
+                            Los clientes que compran estos artículos en su historial pre-corte muestran una probabilidad extremadamente alta de volver a comprar en el periodo posterior:
+                        </p>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Clientes únicos</th>
+                                        <th>Tasa de retención</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Set of 4 Knick Knack Tins Leaf</strong></td>
+                                        <td>35</td>
+                                        <td><span class="badge badge-success">97.14%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Drawer Knob Ceramic Black</strong></td>
+                                        <td>28</td>
+                                        <td><span class="badge badge-success">96.43%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Round Storage Tin Vintage Leaf</strong></td>
+                                        <td>46</td>
+                                        <td><span class="badge badge-success">95.65%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Doormat Keep Calm and Come In</strong></td>
+                                        <td>41</td>
+                                        <td><span class="badge badge-success">95.12%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Lunch Bag Vintage Doily</strong></td>
+                                        <td>90</td>
+                                        <td><span class="badge badge-success">94.44%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Assorted Colour Lizard Suction Hook</strong></td>
+                                        <td>17</td>
+                                        <td><span class="badge badge-success">94.12%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Polkadot Mug Pink</strong></td>
+                                        <td>17</td>
+                                        <td><span class="badge badge-success">94.12%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Ivory Sweetheart Soap Dish</strong></td>
+                                        <td>17</td>
+                                        <td><span class="badge badge-success">94.12%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Blue Murano Twist Bracelet</strong></td>
+                                        <td>16</td>
+                                        <td><span class="badge badge-success">93.75%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Vintage Christmas Gift Sack</strong></td>
+                                        <td>16</td>
+                                        <td><span class="badge badge-success">93.75%</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin-bottom: 1.25rem; color: var(--text-color);">Productos de baja retención (Riesgo de fuga)</h3>
+                        <p class="paragraph" style="margin-bottom: 1rem;">
+                            Los clientes que adquieren estos artículos y no se complementan con otros productos estrella suelen tener una tasa de recompra baja:
+                        </p>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Clientes únicos</th>
+                                        <th>Tasa de retención</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>String Crystals Natural</strong></td>
+                                        <td>18</td>
+                                        <td><span class="badge badge-danger">27.78%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Red Organic Candle in Glass</strong></td>
+                                        <td>33</td>
+                                        <td><span class="badge badge-danger">36.36%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Eau de Nile Jewelled T-light Holder</strong></td>
+                                        <td>16</td>
+                                        <td><span class="badge badge-danger">37.50%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Ivory Felt Easter Rabbit Garland</strong></td>
+                                        <td>21</td>
+                                        <td><span class="badge badge-danger">38.10%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Postage</strong></td>
+                                        <td>21</td>
+                                        <td><span class="badge badge-danger">38.10%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Vintage Bead Pink Shade</strong></td>
+                                        <td>18</td>
+                                        <td><span class="badge badge-danger">38.89%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Porcelain Cherub Bell Small</strong></td>
+                                        <td>18</td>
+                                        <td><span class="badge badge-danger">38.89%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Magazine Rack Gebra Assorted</strong></td>
+                                        <td>15</td>
+                                        <td><span class="badge badge-danger">40.00%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Kasbah Lantern with Glass</strong></td>
+                                        <td>15</td>
+                                        <td><span class="badge badge-danger">40.00%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Vintage Notebook Beauty Girl</strong></td>
+                                        <td>25</td>
+                                        <td><span class="badge badge-danger">40.00%</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- pestaña 4: estrategias de retención -->
+            <div class="explain-tab-pane" id="explain-tab-3" style="display: none;">
+                <div class="two-column-layout" style="margin-bottom: 0;">
+                    <div class="card">
+                        <h3 style="margin-bottom: 1.25rem;">Estrategias de reactivación de clientes</h3>
+                        <p class="paragraph" style="margin-bottom: 1rem;">
+                            Dado que el 55.71% de los clientes se clasifican en la Clase 0 (sin recompra registrada tras
+                            la fecha de corte), resulta crucial activar acciones de marketing automatizadas para
+                            retenerlos antes de que se vuelvan inactivos definitivamente:
+                        </p>
+                        <ul class="bullet-list">
+                            <li class="bullet-item">
+                                <div class="bullet-icon" style="background: var(--primary);">1</div>
+                                <div>
+                                    <div class="bullet-title">Fidelización por producto (peso del 38.50% en el modelo)
+                                    </div>
+                                    <span class="bullet-text">Dado que el producto comprado es la variable más
+                                        determinante para predecir la recompra, se proponen las siguientes acciones
+                                        personalizadas:</span>
+                                    <ul
+                                        style="margin-left: 1.25rem; margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem; list-style-type: disc; display: flex; flex-direction: column; gap: 0.4rem;">
+                                        <li><strong>Productos estrella</strong>: Promocionar en las primeras compras
+                                            artículos de alta retención histórica para fidelizar al cliente de manera
+                                            natural.</li>
+                                        <li><strong>Venta cruzada dinámica</strong>: Recomendar en el carrito productos
+                                            con altos índices de retorno asociados al artículo seleccionado.</li>
+                                        <li><strong>Recordatorios de reposición</strong>: Implementar alertas
+                                            automatizadas de recompra para artículos consumibles en base a su ciclo de
+                                            vida estimado.</li>
+                                        <li><strong>Inducción postventa</strong>: Enviar guías, tutoriales o ideas de
+                                            uso de los productos específicos adquiridos para incentivar la adopción y
+                                            satisfacción.</li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon" style="background: var(--primary);">2</div>
+                                <div>
+                                    <div class="bullet-title">Campañas de email marketing automatizadas</div>
+                                    <span class="bullet-text">Enviar correos de seguimiento personalizados basados en
+                                        los productos que el cliente ha adquirido con anterioridad, recomendando
+                                        artículos complementarios o novedades relacionadas.</span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon" style="background: var(--primary);">3</div>
+                                <div>
+                                    <div class="bullet-title">Descuentos e incentivos de recompra</div>
+                                    <span class="bullet-text">Ofrecer cupones de descuento exclusivos (por ejemplo, 10%
+                                        en su próxima compra) para reactivar a los clientes antes de que superen el
+                                        umbral crítico de recencia.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card highlighted-card">
+                        <h3 style="margin-bottom: 1.25rem; color: var(--text-color);">Promociones comerciales y ofertas
+                            por volumen</h3>
+                        <p class="paragraph" style="color: var(--text-color); margin-bottom: 1rem;">
+                            Para incentivar a los clientes de menor frecuencia de compra o cestas pequeñas, se sugieren
+                            las siguientes promociones tácticas de alto impacto:
+                        </p>
+                        <ul class="bullet-list" style="color: var(--text-color);">
+                            <li class="bullet-item">
+                                <div class="bullet-icon" style="background: var(--text-color); color: var(--primary);">✓
+                                </div>
+                                <div>
+                                    <div class="bullet-title" style="color: var(--text-color);">Ofertas de volumen (2x1
+                                        o 2x3)</div>
+                                    <span class="bullet-text" style="color: var(--text-color);">Diseñar campañas
+                                        especiales 2x1 en productos seleccionados de compra recurrente o promociones 2x3
+                                        para elevar el volumen de la cesta y acelerar la rotación del inventario.</span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon" style="background: var(--text-color); color: var(--primary);">✓
+                                </div>
+                                <div>
+                                    <div class="bullet-title" style="color: var(--text-color);">Rebajas exclusivas por
+                                        recencia</div>
+                                    <span class="bullet-text" style="color: var(--text-color);">El modelo clasificador
+                                        identifica automáticamente a los clientes en riesgo de abandono (alta recencia).
+                                        A este segmento se le aplican rebajas temporales y personalizadas para
+                                        incentivar un retorno rápido.</span>
+                                </div>
+                            </li>
+                            <li class="bullet-item">
+                                <div class="bullet-icon" style="background: var(--text-color); color: var(--primary);">✓
+                                </div>
+                                <div>
+                                    <div class="bullet-title" style="color: var(--text-color);">Programa de fidelización
+                                        por puntos</div>
+                                    <span class="bullet-text" style="color: var(--text-color);">Tarjeta de fidelización
+                                        digital con acumulación de puntos por cada euro de compra, canjeables por
+                                        rebajas directas o regalos de fidelidad.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- conclusiones finales del proyecto -->
+            <div class="card highlighted-card" style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--text-color);">Conclusiones finales del proyecto</h3>
+                <p class="paragraph" style="color: var(--text-color); margin-bottom: 1rem;">
+                    Tras el análisis exploratorio de datos, la limpieza rigurosa, la corrección de la fuga de datos y el modelado predictivo, se extraen las siguientes conclusiones del proyecto:
+                </p>
+                <ul class="bullet-list" style="color: var(--text-color);">
+                    <li class="bullet-item">
+                        <div class="bullet-icon" style="background: var(--text-color); color: var(--primary);">✓</div>
+                        <div>
+                            <div class="bullet-title" style="color: var(--text-color);">Modelo óptimo sin fugas</div>
+                            <span class="bullet-text" style="color: var(--text-color);">La Regresión logística (ROC-AUC de 0.7600) y el modelo CatBoost (ROC-AUC de 0.7589) en el test set independiente se consolidan como los mejores clasificadores una vez eliminada la fuga de datos del target encoding, ofreciendo una capacidad predictiva real y robusta.</span>
+                        </div>
+                    </li>
+                    <li class="bullet-item">
+                        <div class="bullet-icon" style="background: var(--text-color); color: var(--primary);">✓</div>
+                        <div>
+                            <div class="bullet-title" style="color: var(--text-color);">Importancia de variables</div>
+                            <span class="bullet-text" style="color: var(--text-color);">La propensión de retorno por producto (38.50%) y las variables RFM (donde la recencia con 15.23% y la frecuencia con 14.78% lideran) concentran la mayor capacidad predictiva del comportamiento del cliente.</span>
+                        </div>
+                    </li>
+                    <li class="bullet-item">
+                        <div class="bullet-icon" style="background: var(--text-color); color: var(--primary);">✓</div>
+                        <div>
+                            <div class="bullet-title" style="color: var(--text-color);">Fidelidad por tipología de producto</div>
+                            <span class="bullet-text" style="color: var(--text-color);">Se identificó que existen productos fuertemente asociados al retorno de clientes (fidelizadores estrella como *SET OF 4 KNICK KNACK TINS LEAF* con 97.14% de retención) y productos de un único contacto (como *STRING CRYSTALS NATURAL* con 27.78% de retención).</span>
+                        </div>
+                    </li>
+                    <li class="bullet-item">
+                        <div class="bullet-icon" style="background: var(--text-color); color: var(--primary);">✓</div>
+                        <div>
+                            <div class="bullet-title" style="color: var(--text-color);">Acción comercial de retención</div>
+                            <span class="bullet-text" style="color: var(--text-color);">Las campañas de marketing deben priorizar la promoción de productos estrella en la primera compra de nuevos clientes, incentivar la recompra rápida en clientes con recencia media y utilizar alertas de reposición para consumibles.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- contenedor del modal de imagen (lightbox) -->
+        <div id="image-modal" class="modal">
+            <span class="close-modal">&times;</span>
+            <img id="modal-img" class="modal-content" alt="Imagen ampliada">
+        </div>
+
+        <!-- lógica de navegación interactiva y cambio de tema en javascript -->
+        <script>
+            // función para cambiar de diapositiva
+            function switchSlide(slideIndex) {
+                // desactivar todas las diapositivas
+                const slides = document.querySelectorAll('.slide-container');
+                slides.forEach(slide => slide.classList.remove('active'));
+
+                // desactivar todos los botones de la barra lateral
+                const navItems = document.querySelectorAll('.nav-item');
+                navItems.forEach(item => item.classList.remove('active'));
+
+                // activar la diapositiva seleccionada y su botón
+                const targetSlide = document.getElementById(`slide-${slideIndex}`);
+                if (targetSlide) {
+                    targetSlide.classList.add('active');
+                }
+                navItems[slideIndex].classList.add('active');
+
+                // actualizar el título de la página superior
+                const titles = [
+                    "Resumen general",
+                    "Calidad de datos",
+                    "Perfil del cliente",
+                    "Modelos predictivos",
+                    "Explicabilidad y conclusiones"
+                ];
+                document.getElementById('page-title').innerText = titles[slideIndex];
+            }
+
+            // función para alternar pestañas en la sección eda
+            function switchTab(tabIndex) {
+                const panes = document.querySelectorAll('.tab-pane');
+                panes.forEach(pane => pane.classList.remove('active'));
+
+                const tabBtns = document.querySelectorAll('.tab-btn');
+                tabBtns.forEach(btn => btn.classList.remove('active'));
+
+                document.getElementById(`tab-${tabIndex}`).classList.add('active');
+                tabBtns[tabIndex].classList.add('active');
+            }
+
+            // función para alternar pestañas en la sección de modelos
+            function switchModelTab(tabIndex) {
+                const panes = document.querySelectorAll('.model-tab-pane');
+                panes.forEach(pane => pane.style.display = 'none');
+
+                const tabBtns = document.querySelectorAll('.model-tabs-container .tab-btn');
+                tabBtns.forEach(btn => btn.classList.remove('active'));
+
+                document.getElementById(`model-tab-${tabIndex}`).style.display = 'block';
+                tabBtns[tabIndex].classList.add('active');
+            }
+
+            // Función para alternar sub-pestañas de detalle por modelo
+            function switchSubTab(tabIndex) {
+                const panes = document.querySelectorAll('.sub-tab-pane');
+                panes.forEach(pane => pane.classList.remove('active'));
+                panes.forEach(pane => pane.style.display = 'none');
+
+                const tabBtns = document.querySelectorAll('.sub-tabs-container .tab-btn');
+                tabBtns.forEach(btn => btn.classList.remove('active'));
+
+                const targetPane = document.getElementById(`sub-tab-${tabIndex}`);
+                if (targetPane) {
+                    targetPane.classList.add('active');
+                    targetPane.style.display = 'block';
+                }
+                tabBtns[tabIndex].classList.add('active');
+            }
+
+            // Función para alternar pestañas en la sección de explicabilidad y retención
+            function switchExplainTab(tabIndex) {
+                const panes = document.querySelectorAll('.explain-tab-pane');
+                panes.forEach(pane => pane.classList.remove('active'));
+                panes.forEach(pane => pane.style.display = 'none');
+
+                const tabBtns = document.querySelectorAll('.explain-tabs-container .tab-btn');
+                tabBtns.forEach(btn => btn.classList.remove('active'));
+
+                const targetPane = document.getElementById(`explain-tab-${tabIndex}`);
+                if (targetPane) {
+                    targetPane.classList.add('active');
+                    targetPane.style.display = 'block';
+                }
+                tabBtns[tabIndex].classList.add('active');
+            }
+
+
+
+            // inicialización del modal/lightbox
+            document.addEventListener('DOMContentLoaded', () => {
+                const modal = document.getElementById('image-modal');
+                const modalImg = document.getElementById('modal-img');
+                const closeModal = document.querySelector('.close-modal');
+
+                // añadir evento de clic a todas las imágenes de gráficos
+                document.querySelectorAll('.visual-container img').forEach(img => {
+                    img.style.cursor = 'zoom-in';
+                    img.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        modalImg.src = img.src;
+                        modal.classList.add('show');
+                    });
+                });
+
+                // cerrar modal al hacer clic en la X o fuera de la imagen
+                modal.addEventListener('click', () => {
+                    modal.classList.remove('show');
+                });
+                closeModal.addEventListener('click', () => {
+                    modal.classList.remove('show');
+                });
+            });
+        </script>
+</body>
+
+</html>
